@@ -4,6 +4,15 @@ Turns the German notes in `data/clinical_notes.json` into structured JSON: sympt
 medications (name, dose, status), allergies or warnings, follow-up actions and
 uncertainty flags.
 
+## Decision log
+
+1. **Built first:** the strict schema and the extractor with validation, retries and a safe fallback; the evaluation came after the first complete runs.
+2. **Biggest tradeoff:** I chose `gemini-helium` over `gemini-3.8-flash`. It cost about five times as much per run ($0.038 vs $0.008) but flagged uncertainty better (34/35 vs 33/35 checks, one run each).
+3. **Safety over completeness:** values the note does not support are removed and flagged for review, never guessed.
+4. **Where AI helped:** Claude Code wrote the code and tests under my direction, and GPT 6.2 Sol wrote the answer key separately, without seeing the outputs.
+5. **Where AI fell short:** the AI-written prompt allowed "findings" as symptoms, so "Nitrit positiv" is wrongly listed as one. I don't read German, so the answer key still needs a clinician's review.
+6. **With another day:** I would analyse the notes field by field, fix that rule, and test on unseen notes with several runs per model.
+
 ## Setup
 
 Put your Gemini API key in a file called `.env`:
