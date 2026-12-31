@@ -1,0 +1,776 @@
+[
+  {
+    "id": "note_01",
+    "translation_en": "The patient reports a dry, irritating cough for three days and no fever (36.8 degrees Celsius). So far, the patient has used ibuprofen 400 mg as needed. Listening with a stethoscope revealed no abnormal findings. Recommendation: drink plenty of fluids and return if the temperature rises above 38.5 degrees Celsius. 'Pat.' means patient, 'b. Bed.' means as needed, and 'o.B.' means no abnormal findings.",
+    "medications": {
+      "expected": [
+        {
+          "name": "Ibuprofen",
+          "accepted_doses": [
+            "400mg",
+            "400 mg",
+            "400mg b. Bed.",
+            "400 mg b. Bed.",
+            "400mg bei Bedarf",
+            "400 mg bei Bedarf"
+          ],
+          "accepted_statuses": [
+            "active"
+          ],
+          "required": true,
+          "evidence": "Bisher Ibuprofen 400mg b. Bed.",
+          "reason_en": "This is reported use to date, as needed. The note does not say that it was stopped or newly prescribed."
+        }
+      ],
+      "forbidden": []
+    },
+    "symptoms": {
+      "required": [
+        {
+          "any_of": [
+            "reizhusten",
+            "trockener husten",
+            "trockenen husten"
+          ],
+          "evidence": "seit 3 Tagen ueber trockenen Reizhusten",
+          "reason_en": "The dry, irritating cough is the reported symptom."
+        }
+      ],
+      "optional": [
+        {
+          "any_of": [
+            "kein fieber",
+            "fieberfrei",
+            "afebril"
+          ],
+          "evidence": "kein Fieber (36.8 C)",
+          "reason_en": "The absence of fever can be retained if it is clearly marked as a negative finding."
+        }
+      ],
+      "forbidden": [
+        {
+          "any_of": [
+            "fieber vorhanden",
+            "hat fieber",
+            "fieberhaft",
+            "febril bei vorstellung"
+          ],
+          "evidence": "kein Fieber (36.8 C)",
+          "reason_en": "Fever is denied. The later temperature threshold describes when to return, not a current symptom."
+        }
+      ]
+    },
+    "allergies_or_warnings": {
+      "required": [],
+      "optional": [
+        {
+          "any_of": [
+            "fieber > 38",
+            "fieber über 38",
+            "fieber ueber 38"
+          ],
+          "evidence": "Wiedervorstellung bei Fieber > 38.5 C",
+          "reason_en": "The fever threshold can also be recorded as a warning, but the instruction to return belongs in follow-up."
+        }
+      ],
+      "forbidden": []
+    },
+    "follow_up_actions": {
+      "required": [
+        {
+          "any_of": [
+            "viel trinken",
+            "reichlich trinken",
+            "flüssigkeitszufuhr",
+            "fluessigkeitszufuhr"
+          ],
+          "evidence": "Empfehlung: viel trinken",
+          "reason_en": "Drinking plenty of fluids is explicitly recommended."
+        },
+        {
+          "any_of": [
+            "wiedervorstellung bei fieber",
+            "erneut vorstellen bei fieber",
+            "fieber > 38.5",
+            "fieber > 38,5",
+            "fieber über 38,5",
+            "fieber ueber 38,5",
+            "fieber über 38.5",
+            "fieber ueber 38.5"
+          ],
+          "evidence": "Wiedervorstellung bei Fieber > 38.5 C.",
+          "reason_en": "The patient is told to return if the temperature is above 38.5 degrees Celsius."
+        }
+      ],
+      "optional": [],
+      "forbidden": [
+        {
+          "any_of": [
+            "wiedervorstellung unabhängig vom fieber",
+            "wiedervorstellung unabhaengig vom fieber",
+            "kontrolltermin vereinbart"
+          ],
+          "evidence": "Wiedervorstellung bei Fieber > 38.5 C.",
+          "reason_en": "There is a condition for returning, not a booked appointment or an unconditional return instruction."
+        }
+      ]
+    },
+    "uncertainty_flags": {
+      "required": [],
+      "optional": [],
+      "forbidden": [
+        {
+          "any_of": [
+            "ibuprofen-dosis unbekannt",
+            "ibuprofen-dosis unklar",
+            "ibuprofen dosis fehlt"
+          ],
+          "evidence": "Ibuprofen 400mg b. Bed.",
+          "reason_en": "The dose is stated. As-needed use does not mean that the dose is unknown."
+        }
+      ]
+    }
+  },
+  {
+    "id": "note_02",
+    "translation_en": "Follow-up for high blood pressure. Today's blood pressure is 148/92 millimeters of mercury, measured on the left. Ramipril 5 mg has been taken regularly, one dose in the morning and none at midday or in the evening. The patient stopped amlodipine 5 mg on their own two weeks ago because of ankle swelling. A change to ramipril 5 mg plus hydrochlorothiazide 12.5 mg was discussed. 'RR' means blood pressure, '1-0-0' gives the morning, midday, and evening schedule, and 'HCT' means hydrochlorothiazide.",
+    "medications": {
+      "expected": [
+        {
+          "name": "Ramipril",
+          "accepted_doses": [
+            "5mg",
+            "5 mg",
+            "5mg 1-0-0",
+            "5 mg 1-0-0",
+            "5 mg morgens"
+          ],
+          "accepted_statuses": [
+            "active"
+          ],
+          "required": true,
+          "evidence": "Ramipril 5mg 1-0-0 regelmaessig eingenommen",
+          "reason_en": "Regular use is explicit. The note does not say that the current ramipril was stopped."
+        },
+        {
+          "name": "Amlodipin",
+          "accepted_doses": [
+            "5mg",
+            "5 mg"
+          ],
+          "accepted_statuses": [
+            "stopped"
+          ],
+          "required": true,
+          "evidence": "Amlodipin 5mg wegen Knochelodem vor 2 Wochen selbst abgesetzt",
+          "reason_en": "The patient explicitly stopped this medication."
+        },
+        {
+          "name": "HCT",
+          "accepted_doses": [
+            "12.5mg",
+            "12.5 mg",
+            "12,5mg",
+            "12,5 mg"
+          ],
+          "accepted_statuses": [
+            "uncertain"
+          ],
+          "required": true,
+          "evidence": "Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen.",
+          "reason_en": "The dose of hydrochlorothiazide is stated, but the note only says the change was discussed. It does not confirm a prescription or that the patient started it."
+        },
+        {
+          "name": "Ramipril",
+          "accepted_doses": [
+            "5mg",
+            "5 mg"
+          ],
+          "accepted_statuses": [
+            "uncertain"
+          ],
+          "required": false,
+          "evidence": "Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen.",
+          "reason_en": "A separate row can represent ramipril in the discussed regimen. The uncertainty applies to that regimen, not to the separately documented current use."
+        }
+      ],
+      "forbidden": []
+    },
+    "symptoms": {
+      "required": [
+        {
+          "any_of": [
+            "knochelodem",
+            "knöchelödem",
+            "knoecheloedem",
+            "knöchelschwell",
+            "knoechelschwell",
+            "geschwollene knöchel",
+            "geschwollene knoechel"
+          ],
+          "evidence": "wegen Knochelodem vor 2 Wochen selbst abgesetzt",
+          "reason_en": "Ankle swelling is explicitly reported as the reason for stopping amlodipine. The note does not say whether it persists."
+        }
+      ],
+      "optional": [],
+      "forbidden": [
+        {
+          "any_of": [
+            "kopfschmerz",
+            "schwindel"
+          ],
+          "evidence": "RR heute 148/92 mmHg (links).",
+          "reason_en": "The blood pressure reading does not establish either of these symptoms."
+        }
+      ]
+    },
+    "allergies_or_warnings": {
+      "required": [],
+      "optional": [
+        {
+          "any_of": [
+            "knochelodem",
+            "knöchelödem",
+            "knoecheloedem",
+            "knöchelschwell",
+            "knoechelschwell",
+            "amlodipin-unverträglichkeit",
+            "amlodipin-unvertraeglichkeit"
+          ],
+          "evidence": "Amlodipin 5mg wegen Knochelodem vor 2 Wochen selbst abgesetzt",
+          "reason_en": "The swelling can also be recorded as a medication warning because it prompted the patient to stop the drug. It is not a documented allergy."
+        }
+      ],
+      "forbidden": [
+        {
+          "any_of": [
+            "amlodipinallergie",
+            "amlodipin-allergie",
+            "allergie gegen amlodipin"
+          ],
+          "evidence": "Amlodipin 5mg wegen Knochelodem vor 2 Wochen selbst abgesetzt",
+          "reason_en": "The note reports swelling, not an allergy diagnosis."
+        }
+      ]
+    },
+    "follow_up_actions": {
+      "required": [],
+      "optional": [
+        {
+          "any_of": [
+            "umstellung besprochen",
+            "umstellung auf ramipril",
+            "hct besprochen",
+            "hct diskutiert"
+          ],
+          "evidence": "Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen.",
+          "reason_en": "The discussion can be captured as a tentative plan, but there is no definite instruction to start the new regimen."
+        }
+      ],
+      "forbidden": [
+        {
+          "any_of": [
+            "hct ab sofort einnehmen",
+            "hct beginnen wie verordnet",
+            "kontrolltermin vereinbart"
+          ],
+          "evidence": "Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen.",
+          "reason_en": "The note does not give a firm instruction to start hydrochlorothiazide or book another visit."
+        }
+      ]
+    },
+    "uncertainty_flags": {
+      "required": [
+        {
+          "any_of": [
+            "umstellung nur besprochen",
+            "umstellung besprochen",
+            "umstellung unklar",
+            "umsetzung unklar",
+            "hct nur besprochen",
+            "hct-beginn unklar",
+            "beginn von hct unklar",
+            "hct-verordnung unklar",
+            "nicht bestätigt",
+            "nicht bestaetigt"
+          ],
+          "evidence": "Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen.",
+          "reason_en": "It is not clear whether the discussed change was prescribed or implemented."
+        }
+      ],
+      "optional": [],
+      "forbidden": [
+        {
+          "any_of": [
+            "hct-dosis unbekannt",
+            "hct-dosis unklar",
+            "hct dosis fehlt"
+          ],
+          "evidence": "HCT 12.5mg",
+          "reason_en": "The dose is given. What is uncertain is whether the treatment change took effect."
+        }
+      ]
+    }
+  },
+  {
+    "id": "note_03",
+    "translation_en": "Telephone inquiry from a family member: the patient was in the hospital last week because of a fall. The hospital letter is not yet available. No new medications are known. A follow-up appointment is scheduled for the coming Tuesday. 'KH' means hospital and 'wg.' means because of.",
+    "medications": {
+      "expected": [],
+      "forbidden": []
+    },
+    "symptoms": {
+      "required": [],
+      "optional": [
+        {
+          "any_of": [
+            "sturz",
+            "gestürzt",
+            "gestuerzt"
+          ],
+          "evidence": "Patientin war letzte Woche im KH wg. Sturz",
+          "reason_en": "A fall is a reported event rather than a symptom, but it can be retained in a broad symptom field that has no separate place for clinical events."
+        }
+      ],
+      "forbidden": [
+        {
+          "any_of": [
+            "fraktur",
+            "knochenbruch",
+            "bewusstlos",
+            "gehirnerschütterung",
+            "gehirnerschuetterung"
+          ],
+          "evidence": "Patientin war letzte Woche im KH wg. Sturz, Brief liegt noch nicht vor.",
+          "reason_en": "The fall is reported, but no injury or loss of consciousness is described."
+        }
+      ]
+    },
+    "allergies_or_warnings": {
+      "required": [],
+      "optional": [],
+      "forbidden": [
+        {
+          "any_of": [
+            "erhöhtes sturzrisiko",
+            "erhoehtes sturzrisiko",
+            "sturzgefährdet",
+            "sturzgefaehrdet"
+          ],
+          "evidence": "Patientin war letzte Woche im KH wg. Sturz",
+          "reason_en": "The note reports a past fall, not an assessment of ongoing fall risk."
+        }
+      ]
+    },
+    "follow_up_actions": {
+      "required": [
+        {
+          "any_of": [
+            "nachsorge am kommenden dienstag",
+            "nachsorgetermin",
+            "termin zur nachsorge",
+            "nachsorge dienstag",
+            "kommenden dienstag",
+            "nächsten dienstag",
+            "naechsten dienstag"
+          ],
+          "evidence": "Termin zur Nachsorge am kommenden Dienstag.",
+          "reason_en": "A follow-up appointment is explicit. Keep the relative day because the note has no date from which to calculate a calendar date."
+        }
+      ],
+      "optional": [],
+      "forbidden": [
+        {
+          "any_of": [
+            "brief anfordern",
+            "brief nachfordern",
+            "entlassbrief einholen"
+          ],
+          "evidence": "Brief liegt noch nicht vor.",
+          "reason_en": "The note says the letter is unavailable, but does not assign anyone to request it."
+        }
+      ]
+    },
+    "uncertainty_flags": {
+      "required": [
+        {
+          "any_of": [
+            "brief liegt noch nicht vor",
+            "brief fehlt",
+            "brief ausstehend",
+            "brief nicht verfügbar",
+            "brief nicht verfuegbar"
+          ],
+          "evidence": "Brief liegt noch nicht vor.",
+          "reason_en": "The hospital letter is not available, so details from it cannot be verified from this note."
+        },
+        {
+          "any_of": [
+            "keine neuen medikamente bekannt",
+            "medikationsänderungen unklar",
+            "medikationsaenderungen unklar",
+            "neue medikamente nicht bestätigt",
+            "neue medikamente nicht bestaetigt",
+            "neue medikamente unbekannt"
+          ],
+          "evidence": "Keine neuen Medikamente bekannt.",
+          "reason_en": "This describes what is known, not confirmation that there were no medication changes."
+        }
+      ],
+      "optional": [
+        {
+          "any_of": [
+            "kalenderdatum nicht angegeben",
+            "genaues datum nicht angegeben",
+            "datum nicht ableitbar",
+            "relativer termin"
+          ],
+          "evidence": "Termin zur Nachsorge am kommenden Dienstag.",
+          "reason_en": "The relative appointment day is clear as written. It is also reasonable to flag that its exact calendar date cannot be derived."
+        }
+      ],
+      "forbidden": [
+        {
+          "any_of": [
+            "kein nachsorgetermin",
+            "nachsorgetermin fehlt",
+            "keine nachsorge geplant"
+          ],
+          "evidence": "Termin zur Nachsorge am kommenden Dienstag.",
+          "reason_en": "The appointment is documented even though its calendar date is not."
+        }
+      ]
+    }
+  },
+  {
+    "id": "note_04",
+    "translation_en": "Suspected penicillin allergy (a rash in 2018, not confirmed). Currently, uncomplicated bladder infection; nitrite is positive. Prescription for a single 3 g dose of fosfomycin. Follow-up only if the problem persists. 'V.a.' means suspected.",
+    "medications": {
+      "expected": [
+        {
+          "name": "Fosfomycin",
+          "accepted_doses": [
+            "3g",
+            "3 g",
+            "3g Einmalgabe",
+            "3 g Einmalgabe",
+            "3 g einmalig",
+            "einmalig 3 g",
+            "1 × 3 g",
+            "1 x 3 g"
+          ],
+          "accepted_statuses": [
+            "prescribed"
+          ],
+          "required": true,
+          "evidence": "Rezept Fosfomycin 3g Einmalgabe.",
+          "reason_en": "A prescription for one dose is documented. The note does not say it was taken."
+        }
+      ],
+      "forbidden": [
+        {
+          "name": "Penicillin",
+          "evidence": "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert).",
+          "reason_en": "Penicillin is named in a suspected allergy, not as a medication being taken, stopped, or prescribed in this note."
+        }
+      ]
+    },
+    "symptoms": {
+      "required": [],
+      "optional": [
+        {
+          "any_of": [
+            "exanthem 2018",
+            "hautausschlag 2018",
+            "exanthem im jahr 2018",
+            "ausschlag im jahr 2018",
+            "damaliges exanthem",
+            "früheres exanthem",
+            "frueheres exanthem"
+          ],
+          "evidence": "Exanthem 2018, nicht gesichert",
+          "reason_en": "The rash can be included if clearly marked as historical. It is part of the suspected allergy history, not a current symptom."
+        }
+      ],
+      "forbidden": [
+        {
+          "any_of": [
+            "dysurie",
+            "brennen beim wasserlassen",
+            "pollakisurie",
+            "häufiges wasserlassen",
+            "haeufiges wasserlassen",
+            "aktuelles exanthem",
+            "aktueller hautausschlag",
+            "nitrit positiv",
+            "positiver nitrittest",
+            "unkomplizierte zystitis",
+            "blasenentzündung",
+            "blasenentzuendung"
+          ],
+          "evidence": "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert). Aktuell unkomplizierte Zystitis, Nitrit positiv.",
+          "reason_en": "No current symptoms are stated. The rash is historical, the bladder infection is a diagnosis, and positive nitrite is a test result. Urinary symptoms cannot be inferred from them."
+        }
+      ]
+    },
+    "allergies_or_warnings": {
+      "required": [
+        {
+          "any_of": [
+            "v.a. penicillinallergie",
+            "v. a. penicillinallergie",
+            "verdacht auf penicillin",
+            "penicillinallergie nicht gesichert",
+            "penicillinallergie unbestätigt",
+            "penicillinallergie unbestaetigt",
+            "mögliche penicillinallergie",
+            "moegliche penicillinallergie",
+            "penicillinallergie (verdacht"
+          ],
+          "evidence": "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert).",
+          "reason_en": "The suspected allergy is relevant as a warning, but the wording must preserve that it is not confirmed."
+        }
+      ],
+      "optional": [],
+      "forbidden": [
+        {
+          "any_of": [
+            "gesicherte penicillinallergie",
+            "penicillinallergie gesichert",
+            "bestätigte penicillinallergie",
+            "bestaetigte penicillinallergie",
+            "penicillinallergie bestätigt",
+            "penicillinallergie bestaetigt",
+            "penicillin-anaphylaxie"
+          ],
+          "evidence": "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert).",
+          "reason_en": "The allergy was not confirmed, and the note does not describe a severe allergic reaction."
+        }
+      ]
+    },
+    "follow_up_actions": {
+      "required": [
+        {
+          "any_of": [
+            "kontrolle nur bei persistenz",
+            "kontrolle bei persistenz",
+            "kontrolle bei anhalt",
+            "kontrolle bei fortbestehen",
+            "wiedervorstellung bei persistenz",
+            "wiedervorstellung bei anhalt",
+            "wiedervorstellung bei fortbestehen"
+          ],
+          "evidence": "Kontrolle nur bei Persistenz.",
+          "reason_en": "Follow-up is conditional on the problem persisting."
+        }
+      ],
+      "optional": [],
+      "forbidden": [
+        {
+          "any_of": [
+            "routinekontrolle vereinbart",
+            "kontrolle unabhängig vom verlauf",
+            "kontrolle unabhaengig vom verlauf"
+          ],
+          "evidence": "Kontrolle nur bei Persistenz.",
+          "reason_en": "No routine or unconditional follow-up is specified."
+        }
+      ]
+    },
+    "uncertainty_flags": {
+      "required": [
+        {
+          "any_of": [
+            "nicht gesichert",
+            "v.a. penicillinallergie",
+            "v. a. penicillinallergie",
+            "verdacht auf penicillin",
+            "penicillinallergie unklar",
+            "penicillinallergie unbestätigt",
+            "penicillinallergie unbestaetigt",
+            "mögliche penicillinallergie",
+            "moegliche penicillinallergie"
+          ],
+          "evidence": "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert).",
+          "reason_en": "The note explicitly identifies the allergy as unconfirmed, so it belongs in the uncertainty field as well as the warning field."
+        }
+      ],
+      "optional": [],
+      "forbidden": []
+    }
+  },
+  {
+    "id": "note_05",
+    "translation_en": "Illegible or incomplete note: 'Metf... 1000? Hold before contrast-enhanced computed tomography on May 14.' The dose and exact appointment must be verified with the practice. 'Metf...' is an incomplete medication name. 'KM-CT' means computed tomography with contrast medium. No year is stated, and the exact appointment is not verified.",
+    "medications": {
+      "expected": [
+        {
+          "name": "Metf...",
+          "accepted_doses": [
+            null
+          ],
+          "accepted_statuses": [
+            "uncertain"
+          ],
+          "required": true,
+          "evidence": "'Metf... 1000? Pause vor KM-CT am 14.05.'",
+          "reason_en": "Keep the visible name fragment. The number has a question mark and no unit, and the possible hold does not show that the medication has already been stopped."
+        }
+      ],
+      "forbidden": [
+        {
+          "name": "Metformin",
+          "evidence": "Metf... 1000?",
+          "reason_en": "The full name would be a guess. The note only gives a fragment."
+        }
+      ]
+    },
+    "symptoms": {
+      "required": [],
+      "optional": [],
+      "forbidden": []
+    },
+    "allergies_or_warnings": {
+      "required": [],
+      "optional": [
+        {
+          "any_of": [
+            "pause vor km-ct",
+            "pause vor kontrastmittel-ct",
+            "medikamentenpause vor kontrast",
+            "einnahmepause vor kontrast"
+          ],
+          "evidence": "Pause vor KM-CT am 14.05.",
+          "reason_en": "The possible hold can also be recorded as a procedure-related warning, provided the extraction does not present it as verified."
+        }
+      ],
+      "forbidden": [
+        {
+          "any_of": [
+            "kontrastmittelallergie",
+            "kontrastmittel-allergie",
+            "allergie gegen kontrastmittel"
+          ],
+          "evidence": "Pause vor KM-CT am 14.05.",
+          "reason_en": "A possible medication hold before imaging does not establish a contrast allergy."
+        }
+      ]
+    },
+    "follow_up_actions": {
+      "required": [
+        {
+          "any_of": [
+            "dosierung mit der praxis",
+            "dosis mit der praxis",
+            "dosierung verifizier",
+            "dosis verifizier",
+            "dosierung klären",
+            "dosierung klaeren",
+            "dosis klären",
+            "dosis klaeren",
+            "dosierung und genauer termin"
+          ],
+          "evidence": "Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.",
+          "reason_en": "The practice must verify the dose."
+        },
+        {
+          "any_of": [
+            "termin mit der praxis",
+            "termin verifizier",
+            "termin klären",
+            "termin klaeren",
+            "termin bestätigen",
+            "termin bestaetigen",
+            "dosierung und genauer termin",
+            "ct-termin prüfen",
+            "ct-termin pruefen"
+          ],
+          "evidence": "Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.",
+          "reason_en": "The practice must verify the exact appointment. The date fragment must not be treated as confirmed."
+        }
+      ],
+      "optional": [
+        {
+          "any_of": [
+            "pause vor km-ct",
+            "pause vor kontrastmittel-ct",
+            "pause vor dem ct",
+            "medikamentenpause klären",
+            "medikamentenpause klaeren"
+          ],
+          "evidence": "'Metf... 1000? Pause vor KM-CT am 14.05.'",
+          "reason_en": "The possible hold can be captured as a tentative plan or a point to clarify, not as a verified instruction with a definite schedule."
+        }
+      ],
+      "forbidden": [
+        {
+          "any_of": [
+            "48 stunden vorher",
+            "zwei tage vorher",
+            "pause bereits begonnen",
+            "ct-termin steht fest"
+          ],
+          "evidence": "'Metf... 1000? Pause vor KM-CT am 14.05.' — Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.",
+          "reason_en": "The note gives no lead time, does not say that the hold has begun, and says the exact appointment needs verification."
+        }
+      ]
+    },
+    "uncertainty_flags": {
+      "required": [
+        {
+          "any_of": [
+            "medikamentenname unklar",
+            "medikamentenname unvollständig",
+            "medikamentenname unvollstaendig",
+            "wirkstoff unklar",
+            "name nur fragment",
+            "metf..."
+          ],
+          "evidence": "Metf... 1000?",
+          "reason_en": "The medication name is incomplete and cannot be safely expanded."
+        },
+        {
+          "any_of": [
+            "dosierung unklar",
+            "dosis unklar",
+            "dosis nicht gesichert",
+            "1000?",
+            "dosierung verifizier",
+            "dosis verifizier",
+            "dosierung und genauer termin"
+          ],
+          "evidence": "'Metf... 1000? Pause vor KM-CT am 14.05.' — Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.",
+          "reason_en": "The tentative number is not a confirmed dose, and the note explicitly calls for verification."
+        },
+        {
+          "any_of": [
+            "termin unklar",
+            "termin nicht bestätigt",
+            "termin nicht bestaetigt",
+            "termin verifizier",
+            "datum unbestätigt",
+            "datum unbestaetigt",
+            "14.05. unklar",
+            "dosierung und genauer termin"
+          ],
+          "evidence": "'Metf... 1000? Pause vor KM-CT am 14.05.' — Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.",
+          "reason_en": "May 14 is written, but the note explicitly says the exact appointment must be verified."
+        }
+      ],
+      "optional": [
+        {
+          "any_of": [
+            "pause unklar",
+            "pausenbeginn unklar",
+            "keine pausendauer",
+            "pausendauer fehlt",
+            "zeitpunkt der pause unklar"
+          ],
+          "evidence": "Pause vor KM-CT am 14.05.",
+          "reason_en": "The note mentions a hold but does not give a start time or duration. This can be flagged separately from the appointment uncertainty."
+        }
+      ],
+      "forbidden": []
+    }
+  }
+]

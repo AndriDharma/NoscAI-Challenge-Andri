@@ -88,4 +88,28 @@ these synthetic notes, not for real patient data.
 
 ## Evaluation
 
-To be added.
+```
+.venv\Scripts\python evaluate.py [run_folder]
+```
+
+Without a folder it takes the highest-numbered `results/extracted/run_<n>`. It uses no LLM and
+exits with 0 if every check passes, 1 otherwise. Seven checks per note:
+
+| Check | Passes if |
+|---|---|
+| `schema` | The note appears exactly once and its five fields validate. |
+| `no_fabricated_values` | Every number in the output and every dose is written in the note. |
+| `medication_names` | All required names are there, with no unexpected or forbidden one. |
+| `medication_status_dose` | Each medication matches one expected entry on name, status and dose. |
+| `required_facts` | The required symptoms, warnings and follow-up actions are found. |
+| `uncertainty_flags` | The required flags are found. |
+| `no_forbidden_items` | No forbidden phrase appears in its text field. |
+
+`REVIEW` lines are entries the key does not cover. They are not failures; read them.
+
+The answer key, `data/expected.json`, was written by GPT 6.2 Sol, which was given only the
+notes, the output schema and the task rules, not our outputs. A script verified that its quotes
+appear in the notes. It has not been reviewed by a German-speaking clinician.
+
+Limits: keyword matching can miss a correct paraphrase, or accept a wrong sentence that
+contains the right words.
