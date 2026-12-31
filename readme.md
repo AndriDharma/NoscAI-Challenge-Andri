@@ -29,8 +29,8 @@ On macOS or Linux use `.venv/bin/python` instead.
 | `extract.py --record` | Calls Gemini and saves every response to `data/mock_responses.json` (overwrites it). |
 | `extract.py --mock` | Replays the saved responses. No key, no network. |
 
-Mock mode needs one `--record` run first. Replayed responses go through the same
-validation, checks and retries as live ones.
+A recording of `run_003` is included, so `--mock` works without a key. Replayed responses go
+through the same validation, checks and retries as live ones.
 
 ## Output
 
@@ -113,3 +113,34 @@ appear in the notes. It has not been reviewed by a German-speaking clinician.
 
 Limits: keyword matching can miss a correct paraphrase, or accept a wrong sentence that
 contains the right words.
+
+## Time spent
+
+About 80 minutes on 31 December 2026, from the first commit (13:55, UTC+7) to this section.
+
+| Time | Step |
+|---|---|
+| 13:55 | First commit |
+| 14:25 | Extractor committed |
+| 14:52 | First complete run on all five notes |
+| 15:00 | Final model, run log and mock recording committed |
+| 15:12 | Evaluation committed |
+
+The 27 minutes between the extractor and the first complete run went mostly to API setup: slow or
+hanging calls on the free plan, billing, and changing the model. That left little time to study the
+notes and the results themselves. The runs are described in `results/README.md`.
+
+## What's next
+
+1. **Analyse the data further.** Go through each note and its output field by field, decide what
+   belongs in each field (for example, blood pressure is currently listed as a symptom), and have a
+   German-speaking clinician review the answer key.
+2. **Fix the known failure.** Tell the prompt that test results and measurements are not symptoms,
+   then run and evaluate again. `run_003` passes 34 of 35 checks because of "Nitrit positiv".
+3. **Test on new notes.** Five notes are too few, and changing the prompt until these five pass
+   would only fit it to them. Add unseen notes with other abbreviations, typos and negations.
+4. **Measure stability.** Run each model several times. The current comparison is one complete run
+   per model, and answers vary between runs.
+5. **Make API calls more robust.** Add a time limit per call and a growing wait between retries.
+6. **Catch more errors while extracting.** Check that a dose belongs to its drug, and send
+   uncertain medication entries to a person for review.
