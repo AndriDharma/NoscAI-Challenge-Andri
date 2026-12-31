@@ -1,0 +1,87 @@
+{
+  "run_id": "576b9d47-d1e1-4bf0-915f-f19f65aeb7c7",
+  "run_number": 2,
+  "timestamp": "2026-12-31T07:52:35.424793+00:00",
+  "model": "gemini-3.8-flash",
+  "mode": "live",
+  "price_usd_per_1m_tokens": {
+    "input": 1.5,
+    "output": 7.5
+  },
+  "output_tokens_include_thinking": true,
+  "complete": true,
+  "notes": [
+    {
+      "id": "note_01",
+      "input_tokens": 443,
+      "output_tokens": 72,
+      "thinking_tokens": 0,
+      "latency_seconds": 4.188,
+      "estimated_cost_usd": 0.001205,
+      "attempts": 1,
+      "outcome": "ok",
+      "errors": [
+        []
+      ]
+    },
+    {
+      "id": "note_02",
+      "input_tokens": 455,
+      "output_tokens": 274,
+      "thinking_tokens": 0,
+      "latency_seconds": 2.782,
+      "estimated_cost_usd": 0.002737,
+      "attempts": 1,
+      "outcome": "ok",
+      "errors": [
+        []
+      ]
+    },
+    {
+      "id": "note_03",
+      "input_tokens": 418,
+      "output_tokens": 49,
+      "thinking_tokens": 0,
+      "latency_seconds": 2.736,
+      "estimated_cost_usd": 0.000994,
+      "attempts": 1,
+      "outcome": "ok",
+      "errors": [
+        []
+      ]
+    },
+    {
+      "id": "note_04",
+      "input_tokens": 429,
+      "output_tokens": 88,
+      "thinking_tokens": 0,
+      "latency_seconds": 2.223,
+      "estimated_cost_usd": 0.001303,
+      "attempts": 1,
+      "outcome": "ok",
+      "errors": [
+        []
+      ]
+    },
+    {
+      "id": "note_05",
+      "input_tokens": 426,
+      "output_tokens": 129,
+      "thinking_tokens": 0,
+      "latency_seconds": 2.305,
+      "estimated_cost_usd": 0.001607,
+      "attempts": 1,
+      "outcome": "ok",
+      "errors": [
+        []
+      ]
+    }
+  ],
+  "totals": {
+    "input_tokens": 2171,
+    "output_tokens": 612,
+    "thinking_tokens": 0,
+    "latency_seconds": 14.234,
+    "estimated_cost_usd": 0.007846
+  }
+}

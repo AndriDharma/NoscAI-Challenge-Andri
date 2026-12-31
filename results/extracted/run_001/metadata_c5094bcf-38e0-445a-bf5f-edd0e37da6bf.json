@@ -1,0 +1,48 @@
+{
+  "run_id": "c5094bcf-38e0-445a-bf5f-edd0e37da6bf",
+  "run_number": 1,
+  "timestamp": "2026-12-31T07:48:28.578149+00:00",
+  "model": "gemini-3.8-flash",
+  "mode": "live",
+  "price_usd_per_1m_tokens": {
+    "input": 1.5,
+    "output": 7.5
+  },
+  "output_tokens_include_thinking": true,
+  "complete": false,
+  "notes": [
+    {
+      "id": "note_01",
+      "input_tokens": 443,
+      "output_tokens": 72,
+      "thinking_tokens": 0,
+      "latency_seconds": 3.877,
+      "estimated_cost_usd": 0.001205,
+      "attempts": 1,
+      "outcome": "ok",
+      "errors": [
+        []
+      ]
+    },
+    {
+      "id": "note_02",
+      "input_tokens": 455,
+      "output_tokens": 286,
+      "thinking_tokens": 0,
+      "latency_seconds": 2.685,
+      "estimated_cost_usd": 0.002828,
+      "attempts": 1,
+      "outcome": "ok",
+      "errors": [
+        []
+      ]
+    }
+  ],
+  "totals": {
+    "input_tokens": 898,
+    "output_tokens": 358,
+    "thinking_tokens": 0,
+    "latency_seconds": 6.562,
+    "estimated_cost_usd": 0.004033
+  }
+}

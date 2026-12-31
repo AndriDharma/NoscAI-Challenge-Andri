@@ -1,0 +1,52 @@
+{
+  "note_01": [
+    {
+      "text": "{\n  \"symptoms\": [\n    \"trockenen Reizhusten\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ibuprofen\",\n      \"dose\": \"400mg\",\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"viel trinken\",\n    \"Wiedervorstellung bei Fieber > 38.5 C\"\n  ],\n  \"uncertainty_flags\": []\n}",
+      "input_tokens": 949,
+      "output_tokens": 587,
+      "thinking_tokens": 450,
+      "latency_seconds": 3.56030969999847,
+      "error": null
+    }
+  ],
+  "note_02": [
+    {
+      "text": "{\"symptoms\": [\"RR heute 148/92 mmHg (links)\", \"Knochelodem\"], \"medications\": [{\"name\": \"Ramipril\", \"dose\": \"5mg 1-0-0\", \"status\": \"active\"}, {\"name\": \"Amlodipin\", \"dose\": \"5mg\", \"status\": \"stopped\"}, {\"name\": \"Ramipril\", \"dose\": \"5mg\", \"status\": \"uncertain\"}, {\"name\": \"HCT\", \"dose\": \"12.5mg\", \"status\": \"uncertain\"}], \"allergies_or_warnings\": [], \"follow_up_actions\": [\"Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen\"], \"uncertainty_flags\": [\"Amlodipin 5mg wurde vor 2 Wochen selbst abgesetzt.\", \"Umstellung auf Ramipril 5mg + HCT 12.5mg wurde nur besprochen.\"]}",
+      "input_tokens": 961,
+      "output_tokens": 1130,
+      "thinking_tokens": 911,
+      "latency_seconds": 4.359663399998681,
+      "error": null
+    }
+  ],
+  "note_03": [
+    {
+      "text": "{\"symptoms\": [], \"medications\": [], \"allergies_or_warnings\": [], \"follow_up_actions\": [\"Termin zur Nachsorge am kommenden Dienstag\"], \"uncertainty_flags\": [\"Brief liegt noch nicht vor.\", \"Keine neuen Medikamente bekannt; Medikation ggf. unvollständig.\"]}",
+      "input_tokens": 924,
+      "output_tokens": 984,
+      "thinking_tokens": 906,
+      "latency_seconds": 4.4285297000024,
+      "error": null
+    }
+  ],
+  "note_04": [
+    {
+      "text": "{\"symptoms\": [\"Nitrit positiv\"], \"medications\": [{\"name\": \"Fosfomycin\", \"dose\": \"3g Einmalgabe\", \"status\": \"prescribed\"}], \"allergies_or_warnings\": [\"V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)\"],\"follow_up_actions\": [\"Kontrolle nur bei Persistenz\"], \"uncertainty_flags\": [\"Die Penicillinallergie ist nur ein Verdacht und nicht gesichert (Exanthem 2018).\"]}",
+      "input_tokens": 934,
+      "output_tokens": 609,
+      "thinking_tokens": 484,
+      "latency_seconds": 3.265843400000449,
+      "error": null
+    }
+  ],
+  "note_05": [
+    {
+      "text": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Metf...\",\n      \"dose\": null,\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"KM-CT am 14.05.\",\n    \"Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.\"\n  ],\n  \"uncertainty_flags\": [\n    \"Die Notiz ist unleserlich bzw. unvollstaendig.\",\n    \"Der Medikamentenname 'Metf...' ist abgeschnitten (moeglicherweise Metformin).\",\n    \"Die Dosierung '1000?' ist unklar und hat keine Einheit.\",\n    \"Es ist unklar, ob die Pause von 'Metf...' vor dem KM-CT bereits erfolgt oder nur geplant ist.\",\n    \"Der genaue Termin am 14.05. (ohne Jahresangabe) und die Dosierung muessen mit der Praxis verifiziert werden.\"\n  ]\n}",
+      "input_tokens": 931,
+      "output_tokens": 860,
+      "thinking_tokens": 609,
+      "latency_seconds": 3.3338385999995808,
+      "error": null
+    }
+  ]
+}

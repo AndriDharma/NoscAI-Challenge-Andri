@@ -1,0 +1,87 @@
+{
+  "run_id": "2ecb42f9-587b-4e0b-94fb-52e61421b472",
+  "run_number": 3,
+  "timestamp": "2026-12-31T07:56:43.569726+00:00",
+  "model": "gemini-helium",
+  "mode": "live",
+  "price_usd_per_1m_tokens": {
+    "input": 1.5,
+    "output": 7.5
+  },
+  "output_tokens_include_thinking": true,
+  "complete": true,
+  "notes": [
+    {
+      "id": "note_01",
+      "input_tokens": 949,
+      "output_tokens": 587,
+      "thinking_tokens": 450,
+      "latency_seconds": 3.56,
+      "estimated_cost_usd": 0.005826,
+      "attempts": 1,
+      "outcome": "ok",
+      "errors": [
+        []
+      ]
+    },
+    {
+      "id": "note_02",
+      "input_tokens": 961,
+      "output_tokens": 1130,
+      "thinking_tokens": 911,
+      "latency_seconds": 4.36,
+      "estimated_cost_usd": 0.009916,
+      "attempts": 1,
+      "outcome": "ok",
+      "errors": [
+        []
+      ]
+    },
+    {
+      "id": "note_03",
+      "input_tokens": 924,
+      "output_tokens": 984,
+      "thinking_tokens": 906,
+      "latency_seconds": 4.429,
+      "estimated_cost_usd": 0.008766,
+      "attempts": 1,
+      "outcome": "ok",
+      "errors": [
+        []
+      ]
+    },
+    {
+      "id": "note_04",
+      "input_tokens": 934,
+      "output_tokens": 609,
+      "thinking_tokens": 484,
+      "latency_seconds": 3.266,
+      "estimated_cost_usd": 0.005968,
+      "attempts": 1,
+      "outcome": "ok",
+      "errors": [
+        []
+      ]
+    },
+    {
+      "id": "note_05",
+      "input_tokens": 931,
+      "output_tokens": 860,
+      "thinking_tokens": 609,
+      "latency_seconds": 3.334,
+      "estimated_cost_usd": 0.007846,
+      "attempts": 1,
+      "outcome": "ok",
+      "errors": [
+        []
+      ]
+    }
+  ],
+  "totals": {
+    "input_tokens": 4699,
+    "output_tokens": 4170,
+    "thinking_tokens": 3360,
+    "latency_seconds": 18.949,
+    "estimated_cost_usd": 0.038322
+  }
+}
