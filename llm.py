@@ -11,8 +11,11 @@ from pathlib import Path
 
 from schema import Extraction
 
-MODEL = "gemini-4-hydrogen"
+MODEL = "gemini-3.8-flash"
+# gemini-3.8-flash accepts low, medium, high (default medium). low is faster.
+THINKING_LEVEL = "low"
 # USD per 1 million tokens. Thinking tokens are billed as output tokens.
+# gemini-3.8-flash list prices from 1 January 2027 (half that until 31 December 2026).
 INPUT_PRICE = 1.50
 OUTPUT_PRICE = 7.50
 
@@ -38,7 +41,8 @@ def live_caller():
 
     # max_retries=1 means a single request: retries are handled (and logged) in extract.py.
     # Temperature is not set: this model uses fixed sampling.
-    llm = ChatGoogleGenerativeAI(model=MODEL, api_key=key, max_retries=1)
+    llm = ChatGoogleGenerativeAI(model=MODEL, thinking_level=THINKING_LEVEL,
+                                 api_key=key, max_retries=1)
     structured = llm.with_structured_output(Extraction, include_raw=True)
 
     def call(note_id, messages):

@@ -154,6 +154,17 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def write_run(extracted_path, metadata_path, run_info, extracted, metadata, complete):
+    """Write both result files with every note finished so far."""
+    write_json(extracted_path, extracted)
+    write_json(metadata_path, {
+        **run_info,
+        "complete": complete,
+        "notes": metadata,
+        "totals": {key: round(sum(n[key] for n in metadata), 6) for key in TOTAL_KEYS},
+    })
+
+
 def next_run_dir(output_dir):
     """Create and return the next run folder: run_001, run_002, ..."""
     used = [int(p.name[4:]) for p in output_dir.glob("run_*")
@@ -180,22 +191,12 @@ def main():
         call = llm.live_caller()
 
     notes = json.loads(NOTES_FILE.read_text(encoding="utf-8"))
-    extracted = []
-    metadata = []
-    for note in notes:
-        extraction, outcome, attempts = process_note(note, call)
-        extracted.append({"id": note["id"], **extraction.model_dump()})
-        info = summarize(note["id"], outcome, attempts)
-        metadata.append(info)
-        print(f"{note['id']}: {outcome}, attempts={info['attempts']}, "
-              f"{info['latency_seconds']}s, ${info['estimated_cost_usd']:.6f}")
-
+    # Created after the two steps above, so a missing key or file leaves no empty folder.
     run_id = str(uuid.uuid4())
     run_dir = next_run_dir(OUTPUT_DIR)
     extracted_path = run_dir / f"extracted_{run_id}.json"
     metadata_path = run_dir / f"metadata_{run_id}.json"
-    write_json(extracted_path, extracted)
-    write_json(metadata_path, {
+    run_info = {
         "run_id": run_id,
         "run_number": int(run_dir.name[4:]),
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -203,11 +204,21 @@ def main():
         "mode": "mock" if args.mock else "live",
         "price_usd_per_1m_tokens": {"input": llm.INPUT_PRICE, "output": llm.OUTPUT_PRICE},
         "output_tokens_include_thinking": True,
-        "notes": metadata,
-        "totals": {key: round(sum(n[key] for n in metadata), 6) for key in TOTAL_KEYS},
-    })
+    }
     print(extracted_path)
-    print(metadata_path)
+    print(metadata_path, flush=True)
+
+    extracted = []
+    metadata = []
+    for note in notes:
+        extraction, outcome, attempts = process_note(note, call)
+        extracted.append({"id": note["id"], **extraction.model_dump()})
+        info = summarize(note["id"], outcome, attempts)
+        metadata.append(info)
+        write_run(extracted_path, metadata_path, run_info, extracted, metadata,
+                  complete=len(metadata) == len(notes))
+        print(f"{note['id']}: {outcome}, attempts={info['attempts']}, "
+              f"{info['latency_seconds']}s, ${info['estimated_cost_usd']:.6f}", flush=True)
 
 
 if __name__ == "__main__":

@@ -35,7 +35,10 @@ validation, checks and retries as live ones.
 ## Output
 
 Each run gets a new uuid and a new folder, `results/extracted/run_001/`, then `run_002/` and
-so on (highest existing number plus one). It writes two files there:
+so on (highest existing number plus one). It writes two files there and prints their paths at
+the start. Both files are updated after every note, so an interrupted run keeps the finished
+notes. In the metadata, `complete` is `false` while notes remain and `true` once the last note
+is written.
 
 - `extracted_<uuid>.json`: one object per note with `id` and the five fields.
 - `metadata_<uuid>.json`: run id, run number, model, mode, prices, and per note the input,
